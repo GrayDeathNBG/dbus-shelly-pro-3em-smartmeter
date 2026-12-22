@@ -1,4 +1,8 @@
-#!/bin/bash
-SCRIPT_DIR=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )
-
-kill $(pgrep -f "python $SCRIPT_DIR/dbus-shelly-3em-smartmeter.py")
+#!/bin/sh
+set -eu
+link=/service/dbus-shelly-pro-3em-smartmeter
+[ "$(readlink "$link")" = /data/dbus-shelly-pro-3em-smartmeter/service ] || {
+    echo "Expected Shelly service link missing" >&2
+    exit 1
+}
+exec svc -t "$link"
